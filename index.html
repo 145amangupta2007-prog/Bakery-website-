@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bakery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff7f0;color:#432b24}
+header{background:#542e27;color:white;padding:18px;display:flex;justify-content:space-between;flex-wrap:wrap}
+header h2{margin:0}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:75px 15px;color:white;background:linear-gradient(#0007,#0007),url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200') center/cover}
+.hero h1{font-size:42px}
+button,.btn{background:#9b4b48;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer}
+section{padding:35px 6%}
+h2{text-align:center;color:#783e32}
+.search{display:block;margin:20px auto;padding:12px;width:90%;max-width:400px}
+.filters{text-align:center;margin:15px}
+.filters button{margin:4px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0002;text-align:center;padding-bottom:15px}
+.card img{width:100%;height:180px;object-fit:cover}
+.card h3{margin:12px 5px}
+.card p{padding:0 10px;color:#765d54}
+.price{font-size:23px;color:#b74752;font-weight:bold;margin:12px}
+.card button{width:85%}
+.panel{max-width:850px;margin:auto;background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0001}
+input,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #d8c3b9;border-radius:6px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #ddd;flex-wrap:wrap}
+.item button{padding:6px 11px}
+.bill p{display:flex;justify-content:space-between}
+.total{font-size:22px;font-weight:bold;color:#9b4b48}
+.about,.contact{background:#fce9df;text-align:center;line-height:1.8}
+footer{background:#432b24;color:white;text-align:center;padding:25px}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{margin-top:12px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🍰 Sweet Bakery</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#cart">Cart (<span id="count">0</span>)</a>
+<a href="#checkout">Checkout</a>
+<a href="#orders">Orders</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Welcome to Sweet Bakery</h1>
+<p>Fresh Cakes, Pastries, Cookies & Delicious Desserts</p>
+<a class="btn" href="#menu">Explore Products</a>
+</div>
+
+<section id="menu">
+<h2>Our Bakery Products & Prices</h2>
+<input class="search" id="search" placeholder="Search product..." oninput="showProducts()">
+<div class="filters">
+<button onclick="filter('All')">All</button>
+<button onclick="filter('Cake')">Cakes</button>
+<button onclick="filter('Pastry')">Pastries</button>
+<button onclick="filter('Cupcake')">Cupcakes</button>
+<button onclick="filter('Cookies')">Cookies</button>
+<button onclick="filter('Donut')">Donuts</button>
+<button onclick="filter('Bread')">Bread</button>
+</div>
+<div class="products" id="products"></div>
+</section>
+
+<section class="about">
+<h2>About Our Bakery</h2>
+<p>We prepare fresh and delicious bakery products for every occasion.</p>
+<p>🎂 Fresh Products | ❤️ Quality Ingredients | 🥐 Great Taste</p>
+</section>
+
+<section id="cart">
+<h2>🛒 Shopping Cart</h2>
+<div class="panel">
+<div id="cartItems">Your cart is empty.</div>
+<div class="bill">
+<p>Subtotal <b>₹<span id="subtotal">0</span></b></p>
+<p>Delivery <b>₹<span id="delivery">0</span></b></p>
+<p>Discount <b>₹<span id="discount">0</span></b></p>
+<p class="total">Grand Total <span>₹<span id="total">0</span></span></p>
+</div>
+<p>Free delivery on shopping above ₹999.</p>
+<a class="btn" href="#checkout">Proceed to Checkout</a>
+</div>
+</section>
+
+<section id="checkout">
+<h2>Checkout & Payment</h2>
+<form class="panel" id="checkoutForm">
+<label>Full Name</label>
+<input id="name" required placeholder="Your name">
+
+<label>Mobile Number</label>
+<input id="phone" required type="tel" pattern="[0-9]{10}" placeholder="10 digit mobile number">
+
+<label>Email</label>
+<input id="email" type="email" placeholder="Email address">
+
+<label>Delivery Address</label>
+<textarea id="address" required placeholder="Complete address"></textarea>
+
+<label>Delivery Date</label>
+<input id="date" required type="date">
+
+<label>Special Instructions</label>
+<textarea id="notes" placeholder="Cake message or other instructions"></textarea>
+
+<h3>Select Payment Method</h3>
+<label><input type="radio" name="payment" value="Cash on Delivery" checked style="width:auto"> Cash on Delivery</label><br><br>
+<label><input type="radio" name="payment" value="UPI Demo" style="width:auto"> UPI (Demo)</label><br><br>
+<label><input type="radio" name="payment" value="Card Demo" style="width:auto"> Card (Demo)</label><br><br>
+
+<p style="font-size:13px;background:#fff0df;padding:12px">
+Demo payment only. This website does not process real UPI or card payments. Never enter a PIN, CVV or banking password.
+</p>
+<button type="submit" style="width:100%">Place Order</button>
+<div id="result"></div>
+</form>
+</section>
+
+<section id="orders">
+<h2>Order History</h2>
+<div class="panel" id="history">No orders yet.</div>
+</section>
+
+<section class="contact">
+<h2>Contact Us</h2>
+<p>📍 Address: Add Your Bakery Address</p>
+<p>📞 Phone: Add Your Phone Number</p>
+<p>📧 Email: your@email.com</p>
+<p>🕒 Opening Time: 9 AM – 9 PM</p>
+</section>
+
+<footer>
+<h2>🍰 Sweet Bakery</h2>
+<p>Freshness in Every Bite!</p>
+<p>© 2026 Sweet Bakery</p>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Chocolate Cake",cat:"Cake",price:650,desc:"Rich chocolate cream cake",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"},
+{id:2,name:"Strawberry Cake",cat:"Cake",price:700,desc:"Fresh strawberry cream cake",img:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500"},
+{id:3,name:"Red Velvet Cake",cat:"Cake",price:850,desc:"Soft red velvet cake",img:"https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=500"},
+{id:4,name:"Vanilla Cupcake",cat:"Cupcake",price:90,desc:"Vanilla cream cupcake",img:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500"},
+{id:5,name:"Chocolate Cupcake",cat:"Cupcake",price:110,desc:"Chocolate frosting cupcake",img:"https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=500"},
+{id:6,name:"Chocolate Pastry",cat:"Pastry",price:100,desc:"Chocolate layered pastry",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500"},
+{id:7,name:"Croissant",cat:"Pastry",price:85,desc:"Fresh buttery croissant",img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500"},
+{id:8,name:"Butter Cookies",cat:"Cookies",price:150,desc:"Crunchy butter cookies",img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"},
+{id:9,name:"Chocolate Cookies",cat:"Cookies",price:180,desc:"Chocolate chip cookies",img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"},
+{id:10,name:"Glazed Donut",cat:"Donut",price:75,desc:"Sweet glazed donut",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500"},
+{id:11,name:"Fresh Bread",cat:"Bread",price:60,desc:"Soft bakery bread",img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500"},
+{id:12,name:"Garlic Bread",cat:"Bread",price:120,desc:"Fresh garlic bread",img:"https://images.unsplash.com/photo-1619531040576-f9416740661c?w=500"}
+];
+
+let cart=[];
+let selected="All";
+
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(selected==="All"||p.cat===selected)&&p.name.toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.map(p=>`
+<div class="card">
+<img src="${p.img}" alt="${p.name}">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="price">₹${p.price}</div>
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>`).join("")||"No products found.";
+}
+
+function filter(c){
+selected=c;
+showProducts();
+}
+
+function add(id){
+let item=cart.find(x=>x.id===id);
+if(item)item.qty++;
+else cart.push({id,qty:1});
+showCart();
+}
+
+function change(id,n){
+let item=cart.find(x=>x.id===id);
+if(!item)return;
+item.qty+=n;
+if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+showCart();
+}
+
+function calculate(){
+let subtotal=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+let delivery=subtotal===0||subtotal>=999?0:50;
+let discount=subtotal>=1500?100:0;
+return {subtotal,delivery,discount,total:subtotal+delivery-discount};
+}
+
+function showCart(){
+document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{
+let p=products.find(y=>y.id===x.id);
+return `<div class="item">
+<b>${p.name}<br>₹${p.price} each</b>
+<div>
+<button onclick="change(${p.id},-1)">−</button>
+${x.qty}
+<button onclick="change(${p.id},1)">+</button>
+</div>
+<b>₹${p.price*x.qty}</b>
+</div>`;
+}).join(""):"Your cart is empty.";
+
+let t=calculate();
+subtotal.textContent=t.subtotal;
+delivery.textContent=t.delivery;
+discount.textContent=t.discount;
+total.textContent=t.total;
+}
+
+function getOrders(){
+try{return JSON.parse(localStorage.getItem("bakeryOrders")||"[]")}
+catch(e){return []}
+}
+
+function showOrders(){
+let orders=getOrders();
+history.innerHTML=orders.length?orders.map(o=>`
+<div style="padding:12px;border-bottom:1px solid #ddd">
+<b>Order #${o.id}</b><br>
+Customer: ${o.name}<br>
+Items: ${o.items}<br>
+Total: ₹${o.total}<br>
+Payment: ${o.payment}<br>
+Date: ${o.date}
+</div>`).join(""):"No orders yet.";
+}
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+e.preventDefault();
+if(cart.length===0){
+alert("Please add products to your cart first.");
+return;
+}
+
+let t=calculate();
+let payment=document.querySelector('input[name="payment"]:checked').value;
+let order={
+id:Date.now(),
+name:document.getElementById("name").value,
+items:cart.map(x=>products.find(p=>p.id===x.id).name+" x "+x.qty).join(", "),
+total:t.total,
+payment:payment,
+date:document.getElementById("date").value
+};
+
+let orders=getOrders();
+orders.unshift(order);
+localStorage.setItem("bakeryOrders",JSON.stringify(orders));
+
+document.getElementById("result").style.display="block";
+document.getElementById("result").innerHTML=
+"✅ Order placed successfully!<br>Order ID: "+order.id+
+"<br>Total: ₹"+t.total+
+"<br>Payment: "+payment;
+
+cart=[];
+showCart();
+showOrders();
+this.reset();
+});
+
+showProducts();
+showCart();
+showOrders();
+</script>
+</body>
+</html>
